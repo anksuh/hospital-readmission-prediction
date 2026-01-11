@@ -1,0 +1,71 @@
+# Hospital Readmission Prediction (Applied Data Science)
+
+## Business Problem
+Hospital readmissions within 30 days increase healthcare costs and place additional burden on patients and providers.
+The goal of this project is to identify **high-risk patients at discharge** so hospitals can prioritize follow-up care and improve outcomes.
+
+## Business Objectives
+- Prioritize patients with elevated readmission risk
+- Support discharge planning decisions
+- Define a measurable risk threshold for intervention
+
+## Data
+- Patient-level dataset (~25,000 rows × 17 features)
+- Target: 30-day hospital readmission (Yes → 1, No → 0)
+- 80/20 stratified train-test split (`random_state=42`)
+- External CMS benchmarks referenced for context
+
+## Methodology (CRISP-DM)
+
+### 1. Business Understanding
+Defined success metrics, stakeholder impact, and trade-offs between recall and precision in a healthcare setting.
+
+### 2. Data Understanding
+- Target distribution and leakage checks
+- Missingness identified in `medical_specialty` and `diag_2`
+
+### 3. Data Preparation
+- Categorical imputation using `"Unknown"`
+- 99th percentile capping on `n_lab_procedures`
+- Feature engineering:
+  - `poly_medication_flag` (≥20 medications)
+  - `prev_utilization_flag`
+  - `los_bin` (0–3, 4–7, 8–14, 15+ days)
+
+### 4. Modeling
+- Logistic Regression baseline
+- One-hot encoding + standard scaling pipeline
+- `class_weight='balanced'` to address class imbalance
+
+### 5. Evaluation
+- Hold-out test evaluation
+- Confusion matrix and threshold trade-off analysis
+- Recall prioritized (~0.50) to reduce false negatives
+
+### 6. Deployment & Monitoring
+- Batch scoring script
+- FastAPI service scaffold for real-time inference
+- Monitoring plan includes precision@threshold, alert rate, and PSI
+
+## Repository Structure
+
+hospital-readmission-prediction/
+├── src/ # Training, inference, API code
+├── data/
+│ ├── raw/ # Raw datasets (ignored in git)
+│ └── processed/ # Scored outputs (ignored in git)
+├── final_artifacts/ # Metrics, figures, model documentation
+├── reports/ # Visualizations
+├── models/ # Reserved for trained models
+├── requirements.txt
+├── README.md
+
+
+## Tech Stack
+- Python 3.10
+- Pandas, NumPy, Scikit-learn
+- FastAPI
+- Joblib
+
+## Notes
+This project was completed as part of a graduate-level Applied Data Science course and designed with deployment, interpretability, and monitoring considerations in mind.

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtualenv
+.venv/
+.venv1/
+
+
+# IDE
+.idea/
+
+# Mac
+.DS_Store
+
+# Data (keep private)
+data/raw/
+data/processed/
+
+# Model artifacts (optional: keep out of git)
+models/
+final_artifacts/model.pkl
+final_artifacts/preprocess.pkl
+
